@@ -86,7 +86,7 @@ export default function Hero() {
                 aria-label="PyPI Package"
                 title="PyPI Package: pyvalidex"
                 style={{
-                  background: 'linear-gradient(135deg, #059669 0%, #10b981 100%)',
+                  background: 'linear-gradient(135deg, #17ca80 0%, #00b4d8 100%)',
                   fontWeight: 'bold',
                   fontSize: '0.85rem',
                   color: '#fff',
