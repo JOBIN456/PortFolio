@@ -118,8 +118,8 @@ export default function Contact() {
                 >
                   {copied ? (
                     <>
-                      <Check size={13} color="#17ca80" />
-                      <span style={{ color: '#17ca80', fontSize: '0.78rem' }}>Copied</span>
+                      <Check size={13} color="#059669" />
+                      <span style={{ color: '#059669', fontSize: '0.78rem' }}>Copied</span>
                     </>
                   ) : (
                     <>
@@ -188,7 +188,7 @@ export default function Contact() {
           {submitted ? (
             <div className="contact-status-card success">
               <div className="status-icon-bubble success">
-                <CheckCircle2 size={36} color="#17ca80" />
+                <CheckCircle2 size={36} color="#059669" />
               </div>
               <h3>Mail Client Opened!</h3>
               <p>
