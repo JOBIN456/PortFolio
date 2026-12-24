@@ -186,8 +186,36 @@ body {
     left: 0;
     right: 0;
     height: 3px;
-    background: linear-gradient(90deg, #17ca80, #00d2ff, #8b5cf6);
+    background: linear-gradient(90deg, #17ca80, #00d2ff, #8b5cf6, #17ca80);
+    background-size: 200% 100%;
+    animation: heroBorderFlow 6s linear infinite;
     z-index: 120;
+}
+
+.hero-glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(55px);
+    z-index: 1;
+}
+
+.hero-glow-orb.orb-1 {
+    width: 280px;
+    height: 280px;
+    top: -60px;
+    right: -40px;
+    background: radial-gradient(circle, rgba(23, 202, 128, 0.22) 0%, transparent 70%);
+    animation: floatOrbOne 9s ease-in-out infinite;
+}
+
+.hero-glow-orb.orb-2 {
+    width: 240px;
+    height: 240px;
+    bottom: -70px;
+    left: 12%;
+    background: radial-gradient(circle, rgba(0, 210, 255, 0.14) 0%, transparent 70%);
+    animation: floatOrbTwo 11s ease-in-out infinite;
 }
 
 .themainslidercontent {
@@ -196,6 +224,8 @@ body {
     justify-content: flex-start;
     padding: clamp(2rem, 4vw, 3.5rem);
     gap: 2rem;
+    position: relative;
+    z-index: 2;
 }
 
 .left-content {
@@ -262,9 +292,106 @@ body {
 }
 
 .gradient-text {
-    background: linear-gradient(135deg, #17ca80 0%, #00d2ff 100%);
+    background: linear-gradient(120deg, #17ca80 0%, #00d2ff 50%, #17ca80 100%);
+    background-size: 200% auto;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    animation: heroGradientShift 5s ease infinite;
+}
+
+.typing-cursor {
+    display: inline-block;
+    width: 3px;
+    height: 0.92em;
+    margin-left: 4px;
+    vertical-align: -0.08em;
+    background-color: var(--primary-color);
+    box-shadow: 0 0 8px rgba(23, 202, 128, 0.7);
+    border-radius: 2px;
+    animation: typingBlink 0.85s steps(1) infinite;
+}
+
+@keyframes typingBlink {
+    0%, 50% {
+        opacity: 1;
+    }
+    51%, 100% {
+        opacity: 0;
+    }
+}
+
+.hero-anim {
+    opacity: 0;
+    animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-anim-1 { animation-delay: 0.06s; }
+.hero-anim-2 { animation-delay: 0.16s; }
+.hero-anim-3 { animation-delay: 0.26s; }
+.hero-anim-4 { animation-delay: 0.34s; }
+.hero-anim-5 { animation-delay: 0.48s; }
+.hero-anim-6 { animation-delay: 0.58s; }
+
+@keyframes heroFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heroGradientShift {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes heroBorderFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+    100% {
+        background-position: 200% 50%;
+    }
+}
+
+@keyframes floatOrbOne {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    50% {
+        transform: translate(-24px, 18px) scale(1.1);
+    }
+}
+
+@keyframes floatOrbTwo {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    50% {
+        transform: translate(22px, -16px) scale(1.08);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-anim,
+    .core-pillars .pillar-chip {
+        opacity: 1;
+        animation: none;
+    }
+    .thecarousel::before,
+    .hero-glow-orb,
+    .gradient-text,
+    .pulse-dot,
+    .typing-cursor {
+        animation: none;
+    }
 }
 
 .subtitle {
@@ -291,6 +418,15 @@ body {
     border-radius: 6px;
     font-size: 0.78rem;
     font-weight: 500;
+    opacity: 0;
+    animation: heroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.pillar-chip:hover {
+    transform: translateY(-2px);
+    background: rgba(0, 210, 255, 0.18);
+    border-color: rgba(0, 210, 255, 0.5);
 }
 
 .hero-contact-quick {

@@ -1,39 +1,80 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Navbar from './Navbar';
 import { portfolioData } from '../data/portfolioData';
 
 export default function Hero() {
   const { personal } = portfolioData;
+  const line1 = personal.titleLine1 || "I'M A FULL STACK";
+  const line2 = personal.titleLine2 || 'AI ENGINEER';
+  const totalChars = line1.length + line2.length;
+
+  const [typedCount, setTypedCount] = useState(() => {
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return totalChars;
+    }
+    return 0;
+  });
+
+  useEffect(() => {
+    if (typedCount >= totalChars) return;
+
+    const delay = typedCount < line1.length ? 55 : 70;
+    const timer = setTimeout(() => {
+      setTypedCount((prev) => prev + 1);
+    }, delay);
+
+    return () => clearTimeout(timer);
+  }, [typedCount, totalChars, line1.length]);
+
+  const displayedLine1 = line1.slice(0, Math.min(typedCount, line1.length));
+  const displayedLine2 =
+    typedCount > line1.length ? line2.slice(0, typedCount - line1.length) : '';
+  const isTypingLine1 = typedCount < line1.length;
 
   return (
     <section className="slidermain" id="home">
       <div className="thecarousel">
+        <span className="hero-glow-orb orb-1" aria-hidden="true"></span>
+        <span className="hero-glow-orb orb-2" aria-hidden="true"></span>
         <Navbar />
         <div className="themainslidercontent">
           <div className="left-content">
             <div>
-              <div className="ai-badge-pill">
+              <div className="ai-badge-pill hero-anim hero-anim-1">
                 <span className="pulse-dot"></span>
                 <span>{personal.badge || 'FULL STACK AI ENGINEER'}</span>
               </div>
 
-              <h1 className="title">
-                {personal.titleLine1}
+              <h1 className="title hero-anim hero-anim-2" aria-label={`${line1} ${line2}`}>
+                <span>
+                  {displayedLine1}
+                  {isTypingLine1 && <span className="typing-cursor" aria-hidden="true"></span>}
+                </span>
                 <br />
-                <span className="gradient-text">{personal.titleLine2}</span>
+                <span className="gradient-text">
+                  {displayedLine2}
+                  {!isTypingLine1 && <span className="typing-cursor" aria-hidden="true"></span>}
+                </span>
               </h1>
 
-              <p className="subtitle">{personal.subtitle}</p>
+              <p className="subtitle hero-anim hero-anim-3">{personal.subtitle}</p>
 
-              <div className="core-pillars">
-                {personal.corePillars.map((pillar) => (
-                  <span className="pillar-chip" key={pillar}>
+              <div className="core-pillars hero-anim hero-anim-4">
+                {personal.corePillars.map((pillar, idx) => (
+                  <span
+                    className="pillar-chip"
+                    key={pillar}
+                    style={{ animationDelay: `${0.35 + idx * 0.08}s` }}
+                  >
                     ✦ {pillar}
                   </span>
                 ))}
               </div>
 
-              <div className="hero-contact-quick">
+              <div className="hero-contact-quick hero-anim hero-anim-5">
                 <span className="hero-chip">📍 {personal.location}</span>
                 <a href={`mailto:${personal.email}`} className="hero-chip clickable">
                   ✉ {personal.email}
@@ -47,7 +88,7 @@ export default function Hero() {
               </div>
             </div>
 
-            <div className="social-links">
+            <div className="social-links hero-anim hero-anim-6">
               <a
                 href={personal.socialLinks.linkedin}
                 target="_blank"
