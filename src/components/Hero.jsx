@@ -137,6 +137,46 @@ export default function Hero() {
               </a>
             </div>
           </div>
+
+          <div className="right-content" aria-hidden="true">
+            <div className="ai-core-stage">
+              <div className="ai-core-aura"></div>
+
+              <div className="ai-ring ring-1">
+                <span className="ai-orbit-node"></span>
+              </div>
+              <div className="ai-ring ring-2">
+                <span className="ai-orbit-node cyan"></span>
+              </div>
+              <div className="ai-ring ring-3">
+                <span className="ai-orbit-node purple"></span>
+              </div>
+
+              <div className="ai-cube-wrapper">
+                <div className="ai-cube">
+                  <div className="ai-cube-face front">AI</div>
+                  <div className="ai-cube-face back">ML</div>
+                  <div className="ai-cube-face right">RAG</div>
+                  <div className="ai-cube-face left">LLM</div>
+                  <div className="ai-cube-face top">CV</div>
+                  <div className="ai-cube-face bottom">API</div>
+                </div>
+              </div>
+
+              <div className="ai-float-tag tag-1">
+                <span className="ai-tag-dot"></span>
+                <span>Neural Agents</span>
+              </div>
+              <div className="ai-float-tag tag-2">
+                <span className="ai-tag-dot cyan"></span>
+                <span>Hybrid RAG</span>
+              </div>
+              <div className="ai-float-tag tag-3">
+                <span className="ai-tag-dot"></span>
+                <span>Vision AI</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
