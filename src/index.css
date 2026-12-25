@@ -312,14 +312,10 @@ body {
 }
 
 @keyframes typingBlink {
-
-    0%,
-    50% {
+    0%, 50% {
         opacity: 1;
     }
-
-    51%,
-    100% {
+    51%, 100% {
         opacity: 0;
     }
 }
@@ -329,36 +325,18 @@ body {
     animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.hero-anim-1 {
-    animation-delay: 0.06s;
-}
-
-.hero-anim-2 {
-    animation-delay: 0.16s;
-}
-
-.hero-anim-3 {
-    animation-delay: 0.26s;
-}
-
-.hero-anim-4 {
-    animation-delay: 0.34s;
-}
-
-.hero-anim-5 {
-    animation-delay: 0.48s;
-}
-
-.hero-anim-6 {
-    animation-delay: 0.58s;
-}
+.hero-anim-1 { animation-delay: 0.06s; }
+.hero-anim-2 { animation-delay: 0.16s; }
+.hero-anim-3 { animation-delay: 0.26s; }
+.hero-anim-4 { animation-delay: 0.34s; }
+.hero-anim-5 { animation-delay: 0.48s; }
+.hero-anim-6 { animation-delay: 0.58s; }
 
 @keyframes heroFadeUp {
     from {
         opacity: 0;
         transform: translateY(18px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
@@ -366,12 +344,9 @@ body {
 }
 
 @keyframes heroGradientShift {
-
-    0%,
-    100% {
+    0%, 100% {
         background-position: 0% 50%;
     }
-
     50% {
         background-position: 100% 50%;
     }
@@ -381,44 +356,35 @@ body {
     0% {
         background-position: 0% 50%;
     }
-
     100% {
         background-position: 200% 50%;
     }
 }
 
 @keyframes floatOrbOne {
-
-    0%,
-    100% {
+    0%, 100% {
         transform: translate(0, 0) scale(1);
     }
-
     50% {
         transform: translate(-24px, 18px) scale(1.1);
     }
 }
 
 @keyframes floatOrbTwo {
-
-    0%,
-    100% {
+    0%, 100% {
         transform: translate(0, 0) scale(1);
     }
-
     50% {
         transform: translate(22px, -16px) scale(1.08);
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     .hero-anim,
     .core-pillars .pillar-chip {
         opacity: 1;
         animation: none;
     }
-
     .thecarousel::before,
     .hero-glow-orb,
     .gradient-text,
@@ -542,29 +508,12 @@ body {
     backface-visibility: visible;
 }
 
-.ai-cube-face.front {
-    transform: rotateY(0deg) translateZ(42px);
-}
-
-.ai-cube-face.back {
-    transform: rotateY(180deg) translateZ(42px);
-}
-
-.ai-cube-face.right {
-    transform: rotateY(90deg) translateZ(42px);
-}
-
-.ai-cube-face.left {
-    transform: rotateY(-90deg) translateZ(42px);
-}
-
-.ai-cube-face.top {
-    transform: rotateX(90deg) translateZ(42px);
-}
-
-.ai-cube-face.bottom {
-    transform: rotateX(-90deg) translateZ(42px);
-}
+.ai-cube-face.front  { transform: rotateY(0deg) translateZ(42px); }
+.ai-cube-face.back   { transform: rotateY(180deg) translateZ(42px); }
+.ai-cube-face.right  { transform: rotateY(90deg) translateZ(42px); }
+.ai-cube-face.left   { transform: rotateY(-90deg) translateZ(42px); }
+.ai-cube-face.top    { transform: rotateX(90deg) translateZ(42px); }
+.ai-cube-face.bottom { transform: rotateX(-90deg) translateZ(42px); }
 
 .ai-float-tag {
     position: absolute;
@@ -617,73 +566,34 @@ body {
 }
 
 @keyframes aiAuraPulse {
-
-    0%,
-    100% {
-        transform: scale(0.95);
-        opacity: 0.75;
-    }
-
-    50% {
-        transform: scale(1.12);
-        opacity: 1;
-    }
+    0%, 100% { transform: scale(0.95); opacity: 0.75; }
+    50% { transform: scale(1.12); opacity: 1; }
 }
 
 @keyframes aiOrbitOne {
-    from {
-        transform: rotateX(64deg) rotateY(18deg) rotateZ(0deg);
-    }
-
-    to {
-        transform: rotateX(64deg) rotateY(18deg) rotateZ(360deg);
-    }
+    from { transform: rotateX(64deg) rotateY(18deg) rotateZ(0deg); }
+    to   { transform: rotateX(64deg) rotateY(18deg) rotateZ(360deg); }
 }
 
 @keyframes aiOrbitTwo {
-    from {
-        transform: rotateX(55deg) rotateY(-38deg) rotateZ(0deg);
-    }
-
-    to {
-        transform: rotateX(55deg) rotateY(-38deg) rotateZ(360deg);
-    }
+    from { transform: rotateX(55deg) rotateY(-38deg) rotateZ(0deg); }
+    to   { transform: rotateX(55deg) rotateY(-38deg) rotateZ(360deg); }
 }
 
 @keyframes aiOrbitThree {
-    from {
-        transform: rotateX(74deg) rotateY(42deg) rotateZ(0deg);
-    }
-
-    to {
-        transform: rotateX(74deg) rotateY(42deg) rotateZ(360deg);
-    }
+    from { transform: rotateX(74deg) rotateY(42deg) rotateZ(0deg); }
+    to   { transform: rotateX(74deg) rotateY(42deg) rotateZ(360deg); }
 }
 
 @keyframes aiCubeSpin {
-    0% {
-        transform: rotateX(18deg) rotateY(0deg) rotateZ(0deg);
-    }
-
-    50% {
-        transform: rotateX(198deg) rotateY(180deg) rotateZ(12deg);
-    }
-
-    100% {
-        transform: rotateX(378deg) rotateY(360deg) rotateZ(0deg);
-    }
+    0%   { transform: rotateX(18deg) rotateY(0deg) rotateZ(0deg); }
+    50%  { transform: rotateX(198deg) rotateY(180deg) rotateZ(12deg); }
+    100% { transform: rotateX(378deg) rotateY(360deg) rotateZ(0deg); }
 }
 
 @keyframes aiTagBob {
-
-    0%,
-    100% {
-        transform: translateY(0px);
-    }
-
-    50% {
-        transform: translateY(-7px);
-    }
+    0%, 100% { transform: translateY(0px); }
+    50%      { transform: translateY(-7px); }
 }
 
 .subtitle {
