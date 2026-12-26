@@ -1,144 +1,67 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
+import { ArrowUpRight, Check, Copy } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
+const INSTALL = 'pip install pyvalidex';
+
 export default function Projects() {
-  const { projects } = portfolioData;
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [itemsVisible, setItemsVisible] = useState(3);
-  const [isPaused, setIsPaused] = useState(false);
+  const { projects, achievements } = portfolioData;
+  const [copied, setCopied] = useState(false);
+  const pkg = achievements[0];
 
-  // Responsive items visible calculation
-  useEffect(() => {
-    const handleResize = () => {
-      const width = window.innerWidth;
-      if (width < 680) {
-        setItemsVisible(1);
-      } else if (width < 1024) {
-        setItemsVisible(2);
-      } else {
-        setItemsVisible(3);
-      }
-    };
-
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  const maxIndex = Math.max(0, projects.length - itemsVisible);
-
-  // Keep currentIndex bounded if itemsVisible changes
-  useEffect(() => {
-    if (currentIndex > maxIndex) {
-      setCurrentIndex(maxIndex);
+  const copyInstall = async () => {
+    try {
+      await navigator.clipboard.writeText(INSTALL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
     }
-  }, [maxIndex, currentIndex]);
-
-  // Auto-play
-  useEffect(() => {
-    if (isPaused || maxIndex <= 0) return;
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
-    }, 4000);
-    return () => clearInterval(interval);
-  }, [isPaused, maxIndex]);
-
-  const handlePrev = () => {
-    setCurrentIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
-  };
-
-  const handleNext = () => {
-    setCurrentIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
   };
 
   return (
-    <section className="projects-section" id="projects">
-      <div className="section-header">
-        <div className="projects-header-top">
-          <div>
-            <h2>Featured Full Stack AI & ML Projects</h2>
-            <p className="subtitle">
-              End-to-end Generative AI systems, autonomous agents, computer vision pipelines & full-stack AI deployments
-            </p>
-          </div>
-
-          <div className="carousel-nav-buttons">
-            <button
-              className="carousel-control-btn"
-              onClick={handlePrev}
-              aria-label="Previous project slide"
-            >
-              ❮
-            </button>
-            <button
-              className="carousel-control-btn"
-              onClick={handleNext}
-              aria-label="Next project slide"
-            >
-              ❯
-            </button>
-          </div>
-        </div>
+    <section className="section" id="projects">
+      <div className="section-head">
+        <h2>Projects</h2>
+        <p>Each one drawn as the pipeline it runs.</p>
       </div>
 
-      <div
-        className="carousel-multi-container"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
-      >
-        <div className="carousel-viewport-multi">
-          <div
-            className="carousel-track-multi"
-            style={{
-              transform: `translateX(-${currentIndex * (100 / itemsVisible)}%)`,
-            }}
-          >
-            {projects.map((proj, idx) => (
-              <div
-                className="carousel-slide-multi"
-                key={idx}
-                style={{ width: `${100 / itemsVisible}%` }}
-              >
-                <div className="project-card-v2">
-                  <div className="card-top-bar">
-                    <span className="card-project-num">0{idx + 1}</span>
-                    {proj.badge && (
-                      <span className="project-badge-tag-v2">{proj.badge}</span>
-                    )}
-                  </div>
-
-                  <h3 className="project-title-v2">{proj.title}</h3>
-                  <p className="project-desc-v2">{proj.description}</p>
-
-                  <div className="card-bottom-v2">
-                    <div className="project-tech-v2">
-                      {proj.tech.map((t) => (
-                        <span className="project-tech-tag-v2" key={t}>
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Pagination indicators */}
-      <div className="carousel-dots-multi">
-        {Array.from({ length: maxIndex + 1 }).map((_, idx) => (
-          <button
-            key={idx}
-            className={`carousel-dot-v2 ${currentIndex === idx ? 'active' : ''}`}
-            onClick={() => setCurrentIndex(idx)}
-            aria-label={`Slide group ${idx + 1}`}
-          />
+      <div className="projects">
+        {projects.map((p) => (
+          <article className="project" key={p.title}>
+            <ol className="flow" aria-label="Pipeline">
+              {p.flow.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+            <h3>{p.title}</h3>
+            <p>{p.description}</p>
+            <ul className="tags">
+              {p.tech.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          </article>
         ))}
       </div>
+
+      {pkg && (
+        <div className="package" id="open-source">
+          <div>
+            <h3>{pkg.title}</h3>
+            <p>{pkg.description}</p>
+          </div>
+          <div className="package-actions">
+            <button type="button" className="install mono" onClick={copyInstall} aria-label={`Copy: ${INSTALL}`}>
+              {INSTALL}
+              {copied ? <Check size={16} /> : <Copy size={16} />}
+            </button>
+            <a href={pkg.url} target="_blank" rel="noopener noreferrer" className="text-link">
+              View on PyPI <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
-
-

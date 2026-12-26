@@ -2,53 +2,37 @@ import React from 'react';
 import { portfolioData } from '../data/portfolioData';
 
 export default function Experience() {
-  const { experience } = portfolioData;
-
   return (
-    <section className="experience" id="experience">
-      <div className="experience-flex">
-        <div className="section-header">
-          <h2>Work Experience</h2>
-          <p className="subtitle">
-            Building Generative AI, RAG pipelines, full-stack microservices & enterprise systems
-          </p>
-        </div>
-
-        <div className="experience-grid">
-          {experience.map((exp, index) => (
-            <div className="experience-card" key={index}>
-              <div className="card-header">
-                <div className="company-info">
-                  <h3>{exp.company}</h3>
-                  <p className="job-role">
-                    {exp.role} {exp.location && `• ${exp.location}`}
-                  </p>
-                </div>
-                <span className="duration-badge">{exp.duration}</span>
-              </div>
-
-              <p className="card-description">{exp.description}</p>
-
-              <div className="achievements">
-                <h4>Key Responsibilities & Achievements:</h4>
-                <ul>
-                  {exp.achievements.map((achieve, i) => (
-                    <li key={i}>{achieve}</li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="tech-stack">
-                {exp.techStack.map((tech) => (
-                  <span className="tech-tag" key={tech}>
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
+    <section className="section" id="experience">
+      <div className="section-head">
+        <h2>Work experience</h2>
       </div>
+
+      <ol className="jobs">
+        {portfolioData.experience.map((exp) => (
+          <li className="job" key={exp.company}>
+            <div className="job-side">
+              <h3>{exp.company}</h3>
+              <p className="job-role">{exp.role}</p>
+              <p className="job-when">{exp.duration}</p>
+              <p className="job-when">{exp.location}</p>
+            </div>
+            <div className="job-main">
+              <p className="job-summary">{exp.description}</p>
+              <ul className="job-points">
+                {exp.achievements.map((a) => (
+                  <li key={a}>{a}</li>
+                ))}
+              </ul>
+              <ul className="tags">
+                {exp.techStack.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

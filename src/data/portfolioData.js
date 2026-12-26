@@ -98,11 +98,10 @@ export const portfolioData = {
       items: [
         "Qdrant",
         "ChromaDB",
-        "pinecone",
+        "Pinecone",
         "PostgreSQL",
         "MySQL",
         "SQLite",
-
       ],
     },
     {
@@ -238,6 +237,7 @@ export const portfolioData = {
       description:
         "Full-stack enterprise GenAI system featuring LangGraph agentic workflows, interactive streaming UI, dense & sparse hybrid retrieval (RRF), cross-encoder reranking, and Qdrant vector search for high-accuracy automotive reasoning.",
       tech: ["LangGraph", "FastAPI", "React", "Qdrant", "Docker", "Python"],
+      flow: ["Query", "Dense + sparse search", "RRF fusion", "Cross-encoder rerank", "LangGraph agent"],
     },
     {
       title: "Computer Vision Real-Time Monitoring & Telemetry",
@@ -245,6 +245,7 @@ export const portfolioData = {
       description:
         "Production Computer Vision intelligence pipeline combining custom YOLO object detection, OpenCV stream processing, and OCR models for real-time video monitoring and vehicle telemetry tracking.",
       tech: ["YOLO", "OpenCV", "PyTorch", "Deep Learning", "Python", "FastAPI"],
+      flow: ["Video stream", "OpenCV processing", "YOLO detection", "OCR models", "Vehicle telemetry"],
     },
     {
       title: "Automotive Predictive Maintenance & ML Engine",
@@ -252,6 +253,7 @@ export const portfolioData = {
       description:
         "Production machine learning forecasting engine predicting component service intervals and dealership inventory demand using gradient boosting algorithms, with evaluation metrics tracked via MLflow.",
       tech: ["Scikit-learn", "Pandas", "MLflow", "FastAPI", "Docker"],
+      flow: ["Service data", "Pandas features", "Gradient boosting", "MLflow tracking", "Demand forecast"],
     },
     {
       title: "AI Data ETL Pipeline & Full-Stack Microservices",
@@ -259,6 +261,7 @@ export const portfolioData = {
       description:
         "Scalable data processing and transformation pipeline feeding downstream AI and analytics models, supported by high-performance FastAPI/Django REST microservices, PostgreSQL, and interactive analytics dashboards.",
       tech: ["FastAPI", "Django", "PostgreSQL", "React", "Docker", "JWT"],
+      flow: ["Raw data", "ETL transforms", "PostgreSQL", "FastAPI / Django", "Dashboards"],
     },
   ],
   languages: ["English", "Hindi", "Malayalam", "Tamil"],
