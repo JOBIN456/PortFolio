@@ -1,6 +1,6 @@
 import React from 'react';
 import { Github, Linkedin, Mail, MapPin, Package } from 'lucide-react';
-import AskPanel from './AskPanel';
+import SkillGraph from './SkillGraph';
 import { portfolioData } from '../data/portfolioData';
 
 export default function Hero() {
@@ -45,7 +45,7 @@ export default function Hero() {
         </ul>
       </div>
 
-      <AskPanel />
+      <SkillGraph />
     </section>
   );
 }

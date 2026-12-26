@@ -1,11 +1,12 @@
-import React, { useMemo } from 'react';
+import React, { useState } from 'react';
+import { domains } from '../data/skillDomains';
 
 const WIDTH = 560;
 const HEIGHT = 600;
 const CX = WIDTH / 2;
 const CY = HEIGHT / 2;
 
-function layout(domains) {
+function layout() {
   const hubs = domains.map((d, i) => {
     const angle = (i / domains.length) * Math.PI * 2 - Math.PI / 2;
     const x = CX + Math.cos(angle) * 200;
@@ -30,8 +31,10 @@ function layout(domains) {
   return { hubs, shared };
 }
 
-export default function SkillGraph({ domains, isLit, isMatch, onHover }) {
-  const { hubs, shared } = useMemo(() => layout(domains), [domains]);
+const { hubs, shared } = layout();
+
+export default function SkillGraph() {
+  const [hovered, setHovered] = useState(null);
 
   return (
     <svg className="graph" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} aria-hidden="true">
@@ -41,15 +44,15 @@ export default function SkillGraph({ domains, isLit, isMatch, onHover }) {
       {hubs.map((h) => (
         <g
           key={h.category}
-          className={isLit(h) ? 'graph-hub lit' : 'graph-hub'}
-          onMouseEnter={() => onHover(h.category)}
-          onMouseLeave={() => onHover(null)}
+          className={!hovered || hovered === h.category ? 'graph-hub lit' : 'graph-hub'}
+          onMouseEnter={() => setHovered(h.category)}
+          onMouseLeave={() => setHovered(null)}
         >
           <line className="graph-spoke" x1={CX} y1={CY} x2={h.x} y2={h.y} />
           {h.nodes.map((n) => (
-            <g key={n.name} className={isMatch(n.name) ? 'graph-node match' : 'graph-node'}>
+            <g key={n.name} className="graph-node">
               <line x1={h.x} y1={h.y} x2={n.x} y2={n.y} />
-              <circle cx={n.x} cy={n.y} r={isMatch(n.name) ? 7 : 4} />
+              <circle cx={n.x} cy={n.y} r="4" />
               <title>{n.name}</title>
             </g>
           ))}
