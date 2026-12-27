@@ -310,9 +310,10 @@ h3 {
 .orb {
     display: block;
     width: 100%;
-    max-width: 540px;
+    max-width: 600px;
     aspect-ratio: 1;
     margin-inline: auto;
+    background: radial-gradient(closest-side, rgba(23, 202, 128, 0.16), rgba(0, 210, 255, 0.05) 60%, transparent);
 }
 
 /* About */
