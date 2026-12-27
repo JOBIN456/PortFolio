@@ -30,7 +30,7 @@ export default function Skills() {
     <section className="section" id="skills">
       <div className="section-head">
         <h2>Skills</h2>
-        <p>Nine connected areas, from model work to the services that ship it.</p>
+        <p>From model work to the services that ship it.</p>
       </div>
 
       <div className="skills-controls">

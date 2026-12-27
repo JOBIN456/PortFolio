@@ -307,81 +307,12 @@ h3 {
     opacity: 1;
 }
 
-/* Hero motion: the network builds once, then signals travel out to each skill area */
-@media (prefers-reduced-motion: no-preference) {
-    .hero-copy > * {
-        animation: hero-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    }
-
-    .hero-copy > :nth-child(2) {
-        animation-delay: 0.1s;
-    }
-
-    .hero-copy > :nth-child(3) {
-        animation-delay: 0.2s;
-    }
-
-    .hero-copy > :nth-child(4) {
-        animation-delay: 0.3s;
-    }
-
-    .graph-spoke {
-        stroke-dasharray: 100;
-        animation: spoke-draw 0.6s ease-out calc(0.2s + var(--i) * 0.07s) both;
-    }
-
-    .graph-cluster {
-        transform-box: fill-box;
-        transform-origin: center;
-        animation: cluster-in 0.5s ease-out calc(0.6s + var(--i) * 0.07s) both;
-    }
-
-    .graph-shared {
-        animation: shared-in 0.6s ease-out 1.6s both;
-    }
-
-    .graph-signal {
-        stroke-dasharray: 10 200;
-        stroke-dashoffset: 10;
-        animation: signal 5.4s linear calc(2s + var(--i) * 0.6s) infinite;
-    }
-}
-
-@keyframes hero-rise {
-    from {
-        opacity: 0;
-        transform: translateY(16px);
-    }
-}
-
-@keyframes spoke-draw {
-    from {
-        stroke-dashoffset: 100;
-    }
-}
-
-@keyframes cluster-in {
-    from {
-        opacity: 0;
-        transform: scale(0.7);
-    }
-}
-
-@keyframes shared-in {
-    from {
-        opacity: 0;
-    }
-}
-
-@keyframes signal {
-    from {
-        stroke-dashoffset: 10;
-    }
-
-    30%,
-    to {
-        stroke-dashoffset: -100;
-    }
+.orb {
+    display: block;
+    width: 100%;
+    max-width: 540px;
+    aspect-ratio: 1;
+    margin-inline: auto;
 }
 
 /* About */
@@ -478,75 +409,6 @@ h3 {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 3rem;
-}
-
-.graph {
-    display: block;
-    width: 100%;
-    max-height: 640px;
-}
-
-.graph text {
-    fill: #fff;
-    font-family: var(--sans);
-    font-size: 14px;
-    font-weight: 600;
-    text-anchor: middle;
-}
-
-.graph line {
-    stroke: var(--line-strong);
-}
-
-.graph-shared {
-    fill: none;
-    stroke: var(--cyan);
-    stroke-dasharray: 3 5;
-    opacity: 0.45;
-}
-
-.graph-hub {
-    opacity: 0.3;
-    transition: opacity 0.15s;
-}
-
-.graph-hub.lit {
-    opacity: 1;
-}
-
-.graph-hub.lit line {
-    stroke: rgba(23, 202, 128, 0.45);
-}
-
-.graph-hub rect {
-    fill: var(--panel-raised);
-    stroke: var(--green);
-}
-
-.graph .graph-hub .graph-signal {
-    stroke: var(--cyan);
-    stroke-width: 3;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .graph-signal {
-        display: none;
-    }
-}
-
-.graph-node circle {
-    fill: var(--green);
-}
-
-.graph-core {
-    fill: var(--green);
-}
-
-.graph .graph-core-text {
-    fill: var(--on-green);
-    font-family: var(--display);
-    font-size: 20px;
-    font-weight: 800;
 }
 
 .skill-row {
@@ -849,8 +711,8 @@ h3 {
         font-size: clamp(1.5rem, 7.2vw, 3.4rem);
     }
 
-    .graph {
-        max-height: 560px;
+    .orb {
+        max-width: 380px;
     }
 
     .projects {
