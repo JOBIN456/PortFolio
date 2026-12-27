@@ -41,23 +41,27 @@ export default function SkillGraph() {
       {shared.map(([a, b]) => (
         <path key={a.name} className="graph-shared" d={`M${a.x} ${a.y} Q${CX} ${CY} ${b.x} ${b.y}`} />
       ))}
-      {hubs.map((h) => (
+      {hubs.map((h, i) => (
         <g
           key={h.category}
           className={!hovered || hovered === h.category ? 'graph-hub lit' : 'graph-hub'}
+          style={{ '--i': i }}
           onMouseEnter={() => setHovered(h.category)}
           onMouseLeave={() => setHovered(null)}
         >
-          <line className="graph-spoke" x1={CX} y1={CY} x2={h.x} y2={h.y} />
-          {h.nodes.map((n) => (
-            <g key={n.name} className="graph-node">
-              <line x1={h.x} y1={h.y} x2={n.x} y2={n.y} />
-              <circle cx={n.x} cy={n.y} r="4" />
-              <title>{n.name}</title>
-            </g>
-          ))}
-          <rect x={h.x - 42} y={h.y - 13} width="84" height="26" rx="6" />
-          <text x={h.x} y={h.y + 4.5}>{h.short}</text>
+          <line className="graph-spoke" pathLength="100" x1={CX} y1={CY} x2={h.x} y2={h.y} />
+          <line className="graph-signal" pathLength="100" x1={CX} y1={CY} x2={h.x} y2={h.y} />
+          <g className="graph-cluster">
+            {h.nodes.map((n) => (
+              <g key={n.name} className="graph-node">
+                <line x1={h.x} y1={h.y} x2={n.x} y2={n.y} />
+                <circle cx={n.x} cy={n.y} r="4" />
+                <title>{n.name}</title>
+              </g>
+            ))}
+            <rect x={h.x - 42} y={h.y - 13} width="84" height="26" rx="6" />
+            <text x={h.x} y={h.y + 4.5}>{h.short}</text>
+          </g>
         </g>
       ))}
       <circle className="graph-core" cx={CX} cy={CY} r="34" />
