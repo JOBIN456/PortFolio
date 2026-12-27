@@ -1,23 +1,10 @@
-import React, { useState } from 'react';
-import { ArrowUpRight, Check, Copy } from 'lucide-react';
+import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
-
-const INSTALL = 'pip install pyvalidex';
 
 export default function Projects() {
   const { projects, achievements } = portfolioData;
-  const [copied, setCopied] = useState(false);
   const pkg = achievements[0];
-
-  const copyInstall = async () => {
-    try {
-      await navigator.clipboard.writeText(INSTALL);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      setCopied(false);
-    }
-  };
 
   return (
     <section className="section" id="projects">
@@ -51,15 +38,9 @@ export default function Projects() {
             <h3>{pkg.title}</h3>
             <p>{pkg.description}</p>
           </div>
-          <div className="package-actions">
-            <button type="button" className="install mono" onClick={copyInstall} aria-label={`Copy: ${INSTALL}`}>
-              {INSTALL}
-              {copied ? <Check size={16} /> : <Copy size={16} />}
-            </button>
-            <a href={pkg.url} target="_blank" rel="noopener noreferrer" className="text-link">
-              View on PyPI <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-          </div>
+          <a href={pkg.url} target="_blank" rel="noopener noreferrer" className="text-link">
+            View on PyPI <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
         </div>
       )}
     </section>
