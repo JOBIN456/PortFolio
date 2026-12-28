@@ -248,12 +248,12 @@ export const portfolioData = {
       flow: ["Video stream", "OpenCV processing", "YOLO detection", "OCR models", "Vehicle telemetry"],
     },
     {
-      title: "Automotive Predictive Maintenance & ML Engine",
-      badge: "Machine Learning & MLOps",
+      title: "Voice AI Agent for Service Booking",
+      badge: "Voice AI & Agents",
       description:
-        "Production machine learning forecasting engine predicting component service intervals and dealership inventory demand using gradient boosting algorithms, with evaluation metrics tracked via MLflow.",
-      tech: ["Scikit-learn", "Pandas", "MLflow", "FastAPI", "Docker"],
-      flow: ["Service data", "Pandas features", "Gradient boosting", "MLflow tracking", "Demand forecast"],
+        "Voice agent that talks with customers and books their vehicle service appointments. Includes call monitoring, versioned prompts so changes can be tracked and rolled back, and error handling that keeps the conversation going when a step fails.",
+      tech: ["Voice AI", "LLM Agents", "Prompt Versioning", "Monitoring", "Error Handling", "Python"],
+      flow: ["Customer speaks", "Speech to text", "LLM agent", "Service booking", "Voice reply"],
     },
     {
       title: "AI Data ETL Pipeline & Full-Stack Microservices",
