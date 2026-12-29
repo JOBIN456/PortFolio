@@ -10,6 +10,9 @@ export default function Hero() {
   return (
     <section className="hero" id="home">
       <div className="hero-copy">
+        <a href="#contact" className="hero-status">
+          <span aria-hidden="true" /> Available for full-time AI roles
+        </a>
         <h1>
           {personal.titleLine1} <span>{personal.titleLine2}</span>
         </h1>

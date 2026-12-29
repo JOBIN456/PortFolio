@@ -44,10 +44,25 @@ body {
         radial-gradient(70rem 50rem at 100% 0, rgba(23, 202, 128, 0.13), transparent 70%),
         radial-gradient(60rem 46rem at 0 38rem, rgba(0, 210, 255, 0.07), transparent 70%);
     background-repeat: no-repeat;
+    position: relative;
     color: var(--text);
     font-family: var(--sans);
     font-size: 1rem;
     line-height: 1.6;
+}
+
+/* Faint dot grid behind the first screen */
+body::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: 56rem;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 1.5px);
+    background-size: 28px 28px;
+    -webkit-mask-image: radial-gradient(ellipse 75% 70% at 62% 38%, #000, transparent 78%);
+    mask-image: radial-gradient(ellipse 75% 70% at 62% 38%, #000, transparent 78%);
+    pointer-events: none;
 }
 
 ul,
@@ -161,6 +176,7 @@ h3 {
     background: var(--green);
     border-color: var(--green);
     color: var(--on-green);
+    box-shadow: 0 12px 40px -10px rgba(23, 202, 128, 0.65);
 }
 
 .btn-primary:hover {
@@ -192,7 +208,9 @@ h3 {
     position: sticky;
     top: 0;
     z-index: 10;
-    background: var(--bg);
+    background: rgba(18, 20, 24, 0.72);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--line);
 }
 
@@ -239,23 +257,63 @@ h3 {
 }
 
 /* Hero */
+.page {
+    overflow-x: clip; /* the orb is wider than its column */
+}
+
 .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     gap: clamp(2rem, 5vw, 4.5rem);
     align-items: center;
+    min-height: min(calc(100vh - var(--nav-height)), 52rem);
     padding-block: clamp(2.5rem, 5vw, 4.5rem);
 }
 
+.hero + .section {
+    border-image: linear-gradient(90deg, transparent, rgba(23, 202, 128, 0.7), rgba(0, 210, 255, 0.7), transparent) 1;
+}
+
+.hero-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.75rem;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid rgba(23, 202, 128, 0.4);
+    border-radius: 999px;
+    background: var(--green-soft);
+    color: #6fe9b6;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    text-decoration: none;
+}
+
+.hero-status:hover {
+    border-color: var(--green);
+}
+
+.hero-status span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 0 4px rgba(23, 202, 128, 0.2), 0 0 12px var(--green);
+}
+
 .hero h1 {
-    font-size: clamp(2rem, 3.75vw, 3rem);
+    font-size: clamp(2rem, 4.2vw, 3.4rem);
     font-weight: 800;
     line-height: 1.12;
 }
 
 .hero h1 span {
     display: block;
-    color: var(--green);
+    width: fit-content;
+    background: linear-gradient(90deg, var(--green) 20%, var(--cyan));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 .hero-lead {
@@ -309,11 +367,12 @@ h3 {
 
 .orb {
     display: block;
-    width: 100%;
-    max-width: 600px;
+    width: 124%;
+    max-width: 720px;
     aspect-ratio: 1;
-    margin-inline: auto;
-    background: radial-gradient(closest-side, rgba(23, 202, 128, 0.16), rgba(0, 210, 255, 0.05) 60%, transparent);
+    margin-inline: -12%;
+    background: radial-gradient(closest-side, rgba(23, 202, 128, 0.24), rgba(0, 210, 255, 0.07) 60%, transparent);
+    pointer-events: none;
 }
 
 /* About */
@@ -491,6 +550,12 @@ h3 {
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--panel);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.project:hover {
+    border-color: rgba(23, 202, 128, 0.5);
+    box-shadow: 0 24px 60px -32px rgba(23, 202, 128, 0.7);
 }
 
 .project > p {
@@ -712,8 +777,14 @@ h3 {
         font-size: clamp(1.5rem, 7.2vw, 3.4rem);
     }
 
+    .hero {
+        min-height: 0;
+    }
+
     .orb {
-        max-width: 380px;
+        width: 100%;
+        max-width: 400px;
+        margin-inline: auto;
     }
 
     .projects {
