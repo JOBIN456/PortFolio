@@ -1,5 +1,5 @@
 import React from 'react';
-import { Github, Linkedin, Mail, MapPin, Package } from 'lucide-react';
+import { ChevronDown, Github, Linkedin, Mail, MapPin, Package } from 'lucide-react';
 import AiOrb from './AiOrb';
 import { portfolioData } from '../data/portfolioData';
 
@@ -49,6 +49,10 @@ export default function Hero() {
       </div>
 
       <AiOrb />
+
+      <a href="#about" className="scroll-cue">
+        Scroll to explore <ChevronDown size={18} aria-hidden="true" />
+      </a>
     </section>
   );
 }
