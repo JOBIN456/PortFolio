@@ -16,6 +16,16 @@ const noise = (n) => {
 
 const delays = Array.from({ length: COUNT }, (_, i) => noise(i + 1) * 0.45);
 
+// Where each point rests once the page is scrolled: spread over the screen as
+// [x, y, depth, rank]. Only low-ranked points stay visible (see `view.keep`),
+// so the text on top stays easy to read.
+const field = Array.from({ length: COUNT }, (_, i) => [
+  noise(i + 31),
+  noise(i + 47),
+  noise(i + 71),
+  noise(i + 59),
+]);
+
 const orb = Array.from({ length: COUNT }, (_, i) => {
   const y = 1 - (2 * (i + 0.5)) / COUNT;
   const r = Math.sqrt(1 - y * y);
@@ -77,7 +87,9 @@ function makeSprites() {
 const clamp = (v) => Math.min(1, Math.max(0, v));
 const ease = (v) => v * v * (3 - 2 * v);
 
-function draw(ctx, sprites, shapes, size, t, tilt) {
+// `view` is the canvas size plus where the shape sits; `spread` runs from
+// 0 (shape in the hero) to 1 (points spread over the page as a backdrop).
+function draw(ctx, sprites, shapes, view, t, tilt, spread) {
   const step = HOLD + MORPH;
   const index = Math.floor(t / step) % shapes.length;
   const from = shapes[index];
@@ -109,9 +121,9 @@ function draw(ctx, sprites, shapes, size, t, tilt) {
   const poseB = pose(to);
   const a = [0, 0, 0];
   const b = [0, 0, 0];
-  const scale = size * 0.385;
+  const scale = view.size * 0.385;
 
-  ctx.clearRect(0, 0, size, size);
+  ctx.clearRect(0, 0, view.width, view.height);
   ctx.globalCompositeOperation = 'lighter';
   for (let i = 0; i < COUNT; i += 1) {
     place(from, poseA, i, a);
@@ -123,23 +135,33 @@ function draw(ctx, sprites, shapes, size, t, tilt) {
     }
     const depth = clamp((a[2] + 1.1) / 2.2);
     const near = 3.6 / (3.6 - a[2]);
-    const dot = size * (0.007 + 0.013 * depth);
-    ctx.globalAlpha = 0.12 + 0.88 * depth * depth;
-    ctx.drawImage(
-      sprites[Math.round(clamp((a[1] + 1) / 2) * (SHADES - 1))],
-      size / 2 + a[0] * near * scale - dot / 2,
-      size / 2 + a[1] * near * scale - dot / 2,
-      dot,
-      dot
-    );
+    let x = view.x + a[0] * near * scale;
+    let y = view.y + a[1] * near * scale;
+    let dot = view.size * (0.007 + 0.013 * depth);
+    let alpha = 0.12 + 0.88 * depth * depth;
+
+    const out = ease(clamp(spread * 1.45 - delays[i]));
+    if (out > 0) {
+      const [fx, fy, fz, rank] = field[i];
+      x += (fx * view.width - x) * out;
+      y += (fy * view.height - y) * out;
+      dot += (4 + fz * 6 - dot) * out;
+      alpha += ((rank < view.keep ? 0.08 + 0.26 * fz : 0) - alpha) * out;
+    }
+    if (alpha < 0.01) continue;
+
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(sprites[Math.round(clamp((a[1] + 1) / 2) * (SHADES - 1))], x - dot / 2, y - dot / 2, dot, dot);
   }
 }
 
 export default function AiOrb() {
-  const ref = useRef(null);
+  const slotRef = useRef(null);
+  const canvasRef = useRef(null);
 
   useEffect(() => {
-    const canvas = ref.current;
+    const slot = slotRef.current;
+    const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const sprites = makeSprites();
@@ -151,11 +173,11 @@ export default function AiOrb() {
     ];
     const tilt = { x: 0, y: 0 };
     const pointer = { x: 0, y: 0 };
-    let size = 0;
+    const view = { width: 0, height: 0, x: 0, y: 0, size: 0, keep: 0 };
     let time = 0;
     let last = 0;
     let frame = 0;
-    let visible = true;
+    let running = false;
     let active = true;
 
     // Wait for the heading font so the letters match the page.
@@ -164,26 +186,45 @@ export default function AiOrb() {
     };
     document.fonts.load('800 220px Orbitron', 'AI').then(setLetters, setLetters);
 
-    const render = () => draw(ctx, sprites, shapes, size, reduced.matches ? 0 : time, tilt);
+    // Draws one frame and returns how far the points have spread (0 to 1).
+    // The shape starts to break up once its slot passes the middle of the screen.
+    const render = () => {
+      const box = slot.getBoundingClientRect();
+      view.size = box.width;
+      view.x = box.left + box.width / 2;
+      view.y = box.top + box.height / 2;
+      const still = reduced.matches;
+      const spread = still ? 0 : clamp((view.height * 0.5 - view.y) / (view.height * 0.4));
+      draw(ctx, sprites, shapes, view, still ? 0 : time, tilt, spread);
+      return spread;
+    };
 
     const tick = (now) => {
       time += Math.min(Math.max(now - last, 0), 50) / 1000; // the first frame can predate `last`
       last = now;
       tilt.x += (pointer.x - tilt.x) * 0.05;
       tilt.y += (pointer.y - tilt.y) * 0.05;
-      render();
-      frame = requestAnimationFrame(tick);
+      // Once fully spread the backdrop is still, so the loop can rest.
+      running = render() < 1;
+      if (running) frame = requestAnimationFrame(tick);
     };
 
-    // Runs only while on screen, and holds still if the visitor prefers less motion.
+    // Starts the loop if it should be running; otherwise draws a single frame.
     const update = () => {
+      if (running) return;
       cancelAnimationFrame(frame);
-      if (visible && !reduced.matches) {
+      if (reduced.matches) {
+        frame = requestAnimationFrame(render);
+      } else {
+        running = true;
         last = performance.now();
         frame = requestAnimationFrame(tick);
-      } else {
-        render();
       }
+    };
+
+    const onMotionChange = () => {
+      running = false;
+      update();
     };
 
     const onPointer = (e) => {
@@ -194,31 +235,38 @@ export default function AiOrb() {
 
     const resizer = new ResizeObserver(() => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      size = canvas.clientWidth;
-      canvas.width = size * dpr;
-      canvas.height = size * dpr;
+      view.width = canvas.clientWidth;
+      view.height = canvas.clientHeight;
+      // Smaller screens keep fewer backdrop points, so the density stays even.
+      view.keep = Math.min(0.35, (view.width * view.height) / 3.4e6);
+      canvas.width = view.width * dpr;
+      canvas.height = view.height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       render();
-    });
-    const watcher = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
       update();
     });
 
     resizer.observe(canvas);
-    watcher.observe(canvas);
-    reduced.addEventListener('change', update);
+    resizer.observe(slot);
+    reduced.addEventListener('change', onMotionChange);
+    window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('pointermove', onPointer, { passive: true });
 
     return () => {
       active = false;
       cancelAnimationFrame(frame);
       resizer.disconnect();
-      watcher.disconnect();
-      reduced.removeEventListener('change', update);
+      reduced.removeEventListener('change', onMotionChange);
+      window.removeEventListener('scroll', update);
       window.removeEventListener('pointermove', onPointer);
     };
   }, []);
 
-  return <canvas ref={ref} className="orb" aria-hidden="true" />;
+  // The slot holds the shape's place in the hero; the canvas covers the whole
+  // screen behind the page so the points can spread out as the visitor scrolls.
+  return (
+    <div ref={slotRef} className="orb" aria-hidden="true">
+      <canvas ref={canvasRef} />
+    </div>
+  );
 }
